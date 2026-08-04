@@ -69,7 +69,7 @@ class CentraMcp < Formula
 
   def caveats
     <<~EOS
-      centra-mcp is distributed under the CentraMCP Freeware License — see the
+      centra-mcp is distributed under the Centra MCP Freeware License — see the
       LICENSE file in this keg or https://github.com/centrahq/centra-mcp.
       First-time setup asks you to accept it (or pass --accept-license):
 
