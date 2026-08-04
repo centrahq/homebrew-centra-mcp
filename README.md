@@ -1,2 +1,9 @@
-# homebrew-centra-mcp
-Homebrew tap for centra-mcp.
+# Homebrew tap for centra-mcp
+
+```bash
+brew install centrahq/centra-mcp/centra-mcp
+```
+
+CentraMCP is an MCP server for [Centra](https://centra.com) e-commerce — it gives AI assistants direct access to a Centra instance. Releases and issue tracker: [github.com/centrahq/centra-mcp](https://github.com/centrahq/centra-mcp). Documentation: [centra.dev/centra-mcp](https://centra.dev/centra-mcp).
+
+The formula in `Formula/` is updated automatically by the release pipeline — manual edits will be overwritten on the next release.
