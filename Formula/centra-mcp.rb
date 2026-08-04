@@ -5,40 +5,64 @@
 class CentraMcp < Formula
   desc "MCP server for Centra e-commerce — gives AI assistants direct access to a Centra instance"
   homepage "https://centra.dev/centra-mcp"
-  version "2.0.0"
+  version "2.0.1"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.0/centra-mcp_2.0.0_darwin_amd64.tar.gz"
-      sha256 "f768e3dfef16f9d263e6f7aba8aba0b9fb865cc2d25cfad78112352cdd6bbaf5"
+      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.1/centra-mcp_2.0.1_darwin_amd64.tar.gz"
+      sha256 "88e67570166f657935a1772aa227fd1d232bab00ea066f2a85e7d87549cea37b"
 
       define_method(:install) do
         bin.install "centra-mcp"
+        # Explicitly, not via Homebrew's metafile auto-copy: that heuristic
+        # tokenizes on "."/"-" and silently skips THIRD-PARTY-NOTICES.md, which
+        # would leave the installed keg without the notices the LICENSE promises
+        # ship with every distribution (audit 2026-08-04, #127).
+        prefix.install "LICENSE"
+        prefix.install "THIRD-PARTY-NOTICES.md"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.0/centra-mcp_2.0.0_darwin_arm64.tar.gz"
-      sha256 "9305a113df3c360a11b34207f530022db5b694621256ac67162049b4c8e684d5"
+      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.1/centra-mcp_2.0.1_darwin_arm64.tar.gz"
+      sha256 "abd1827bed214393309546fc17f08eaee40a5e235020efe7bcbb00836bab4dd1"
 
       define_method(:install) do
         bin.install "centra-mcp"
+        # Explicitly, not via Homebrew's metafile auto-copy: that heuristic
+        # tokenizes on "."/"-" and silently skips THIRD-PARTY-NOTICES.md, which
+        # would leave the installed keg without the notices the LICENSE promises
+        # ship with every distribution (audit 2026-08-04, #127).
+        prefix.install "LICENSE"
+        prefix.install "THIRD-PARTY-NOTICES.md"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.0/centra-mcp_2.0.0_linux_amd64.tar.gz"
-      sha256 "41400269dad0cf29a48003e9aa6e8af5ecd1bb3389dcd62bd6b520dd22cf429f"
+      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.1/centra-mcp_2.0.1_linux_amd64.tar.gz"
+      sha256 "dde6167852f86a79b1a99e047e3f688eccc50645776f571651ed2537a210bc02"
       define_method(:install) do
         bin.install "centra-mcp"
+        # Explicitly, not via Homebrew's metafile auto-copy: that heuristic
+        # tokenizes on "."/"-" and silently skips THIRD-PARTY-NOTICES.md, which
+        # would leave the installed keg without the notices the LICENSE promises
+        # ship with every distribution (audit 2026-08-04, #127).
+        prefix.install "LICENSE"
+        prefix.install "THIRD-PARTY-NOTICES.md"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.0/centra-mcp_2.0.0_linux_arm64.tar.gz"
-      sha256 "ef6dd6872fa3577f8f07720de1ade067453f96b6a7d1a213e91da48232e8a9a0"
+      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.1/centra-mcp_2.0.1_linux_arm64.tar.gz"
+      sha256 "02e41cada74cc10c43c372332357454672b5bf87307274c61bc19f44dbcec93d"
       define_method(:install) do
         bin.install "centra-mcp"
+        # Explicitly, not via Homebrew's metafile auto-copy: that heuristic
+        # tokenizes on "."/"-" and silently skips THIRD-PARTY-NOTICES.md, which
+        # would leave the installed keg without the notices the LICENSE promises
+        # ship with every distribution (audit 2026-08-04, #127).
+        prefix.install "LICENSE"
+        prefix.install "THIRD-PARTY-NOTICES.md"
       end
     end
   end
