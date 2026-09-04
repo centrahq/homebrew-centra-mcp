@@ -5,12 +5,12 @@
 class CentraMcp < Formula
   desc "MCP server for Centra e-commerce — gives AI assistants direct access to a Centra instance"
   homepage "https://centra.dev/centra-mcp"
-  version "2.0.2"
+  version "2.1.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.2/centra-mcp_2.0.2_darwin_amd64.tar.gz"
-      sha256 "2e94fd048adaa9ebf5f238846c97360a0e1cd7c2d1c44f6dac92e85bdab4ef04"
+      url "https://github.com/centrahq/centra-mcp/releases/download/v2.1.0/centra-mcp_2.1.0_darwin_amd64.tar.gz"
+      sha256 "6c82f34e809818e5aac70da6577d9d3b14f74c6c6ce08de221f22534639a53d2"
 
       define_method(:install) do
         bin.install "centra-mcp"
@@ -23,8 +23,8 @@ class CentraMcp < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.2/centra-mcp_2.0.2_darwin_arm64.tar.gz"
-      sha256 "b9fe7f36a1dafea2970f7ece6e6ec57df35091e4deab4b18be72274c561d7dd6"
+      url "https://github.com/centrahq/centra-mcp/releases/download/v2.1.0/centra-mcp_2.1.0_darwin_arm64.tar.gz"
+      sha256 "a611554432c61c0bb8e5a8caff64d469d8b116855571d9af0f641c3efd355a87"
 
       define_method(:install) do
         bin.install "centra-mcp"
@@ -40,8 +40,8 @@ class CentraMcp < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.2/centra-mcp_2.0.2_linux_amd64.tar.gz"
-      sha256 "764c84a6fc68b30154d37c509fa9ba6bc08916f1cb43535e78c07fc965b607f1"
+      url "https://github.com/centrahq/centra-mcp/releases/download/v2.1.0/centra-mcp_2.1.0_linux_amd64.tar.gz"
+      sha256 "dd6cbdc4aa82be05aec4e2a12e1a64e1af87a619d8bc150912a3698f96cee42e"
       define_method(:install) do
         bin.install "centra-mcp"
         # Explicitly, not via Homebrew's metafile auto-copy: that heuristic
@@ -53,8 +53,8 @@ class CentraMcp < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/centrahq/centra-mcp/releases/download/v2.0.2/centra-mcp_2.0.2_linux_arm64.tar.gz"
-      sha256 "3c8e201a01ebd9e18208212d4890b7daeb1c10558463fa82ffef26ea41d54801"
+      url "https://github.com/centrahq/centra-mcp/releases/download/v2.1.0/centra-mcp_2.1.0_linux_arm64.tar.gz"
+      sha256 "6bd7b194286567729325f6f3b0b69c4412d6dee0c6d05fd8d970a0d08ad309d8"
       define_method(:install) do
         bin.install "centra-mcp"
         # Explicitly, not via Homebrew's metafile auto-copy: that heuristic
@@ -71,7 +71,8 @@ class CentraMcp < Formula
     <<~EOS
       centra-mcp is distributed under the Centra MCP Freeware License — see the
       LICENSE file in this keg or https://github.com/centrahq/centra-mcp.
-      First-time setup asks you to accept it (or pass --accept-license):
+      First-time setup asks you to accept it and whether to share usage
+      statistics (or pass --accept-license --usage-stats=true):
 
         centra-mcp setup add <name> --env qa --token <token>
 
